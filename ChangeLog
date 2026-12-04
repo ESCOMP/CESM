@@ -1,3 +1,67 @@
+==============================================================
+Tag name: cesm3_0_beta11
+Originator(s): CSEG
+Date: 4th December 2026
+One-line Summary: CAM, CISM, CTSM, MOM6 updates
+
+Answer Changes introduced with this tag when compared to cesm0_0_beta10:
+CAM
+    LBC bug fix for GHG_MAM4 and WACCM Answer changing for LTso, MTso and FWsc
+    Refactor Modal Aerosol Model (MAM) and aerosol deposition science code
+    Fix dust bins of large (> 10 micron) particles being sent to coupler
+    New clubb_mf
+    Gravity Wave changes
+    Upated atmos_phys to get PUMAS bug fixes
+    Fix missing cpair factor in idealized Mesosphere/Lower Thermosphere shortwave heating (radheat)
+    Move the CLUBB portable layer and CLUBB-MF to atmospheric_physics
+    Sponge layer, WACCM and other misc changes
+
+CISM
+    Change name and time bounds metadata in history file output
+    Support CISM's SMB budget diagnostics and fractional ice_covered option
+
+CMEPS
+    Connect ATM's u/v to WAV's u10m/v10m if ATM doesn't produce u10m/v10m. 
+
+CTSM
+    Grid changes to t233
+    
+MOM
+    Update MARBL to a tag with new diagnostics required for CMIP7
+    Update MOM6 z diagnostics vertical grid
+
+Problems identified after tag creation:
+FAIL SMS_D_Ln9.f19_f19_mt233.FW2000climo.derecho_intel.cam-outfrq9s_waccm_mam4 SUBMIT
+FAIL SMS_D_Ln9_P64x4.f19_f19_mt233.FC2000climo.derecho_intel.cam-outfrq9s_camchem_mam4 SUBMIT
+    ERROR:  Runtime (16200.0 s) must be a multiple of the longest coupling interval GLC_NCPL (86400.0s).  Adjust runtime or GLC_NCPL
+    Fixed in future CAM tag.
+
+FAIL ERP_Ln9.ne30_ne30_mt233.F2000climo.derecho_intel.cam-outfrq9s COMPARE_base_rest
+FAIL ERP_Ln9.ne30_ne30_mt233.QPC6.derecho_intel.cam-outfrq9s RUN time=28
+FAIL ERP_Ln9.ne30_ne30_mt233.QPRCEMIP.derecho_intel.cam-outfrq9s RUN time=33
+    Issue with ne30_ne30_mt233 grid alias, already fix for next alpha tag.
+
+
+FAIL ERP_D_Ld9.ne30pg3_t233.I1850Clm60BgcCropCrujraG.derecho_intel.clm-clm60cam6LndTuningMode COMPARE_base_rest
+FAIL ERP_P256x2_D_Ld5.f19_g17_gris4.I1850Clm50BgcCropG.derecho_intel.clm-glcMEC_increase COMPARE_base_rest
+    Fix is to add the line ' history_option = 'never' ' to the user_nl_cism
+
+FAIL ERP_Ln9.f09_f09_mg17.FCnudged_GC.derecho_intel.cam-outfrq9s COMPARE_base_rest
+
+FAIL SSPMATRIXCN_Ly5_Mmpi-serial.1x1_numaIA.I2000Clm60BgcCropQianRs.derecho_intel.clm-ciso_monthly RUN time=3682
+
+FAIL ERR_Ld5.ne30pg3_t232.BLT1850.derecho_gnu.allactive-defaultio TPUTCOMP Could not get default throughput
+     med.log not being saved to baselines
+
+FAIL LILACSMOKE_D_Ld2.f10_f10_mg37.I2000Ctsm50NwpSpAsRsGs.derecho_intel.clm-lilac MODEL_BUILD time=0
+     Only works with ctsm stand alone clone.
+
+FAIL ERP_D_Ln9.C48_C48_mg17.QPC6.derecho_intel.cam-outfrq9s SHAREDLIB_BUILD failed to initialize
+		Issue with FMS version support between cam and mom
+
+FAIL PET_PM.ne30pg3_t232.BMT1850.derecho_gnu.allactive-defaultiomi RUN time=329
+FAIL PET_PM.ne30pg3_t232.BMT1850.derecho_intel.allactive-defaultiomi RUN time=301
+		Issue with MOM openmp support
 ============================================================
 Tag name: cesm3_0_alpha11g
 Originator(s): CSEG
@@ -6828,7 +6892,7 @@ clm
 ==============================================================
 Tag name: cesm3_0_beta03
 Originator(s): CSEG
-Date: 3rdh Octobe 2024
+Date: 3rd Octobe 2024
 One-line Summary: Component updates for CESM3.0.0
 
 components/cam          https://github.com/ESCOMP/CAM/cam6_4_032                              
