@@ -19,7 +19,7 @@ subdirectory or https://github.com/NCAR/PyCECT/releases.
 
 -OR-
 
-We now provide a web server for CAM-ECT and UF-CAM-ECT,  where
+For CESM2, we provide a web server for CAM-ECT and UF-CAM-ECT,  where
 you can upload the (3) generated runs for comparison to our ensemble.
 Please see the webpage at http://www.cesm.ucar.edu/models/cesm2/verification/
 for further instructions.
@@ -51,30 +51,33 @@ to create ensembles for CAM-ECT, UF-CAM-ECT, and POP-ECT.
 (See 'python ensemble.py -h' for additional details).
 
 (3) Use --ensemble <size> to specify the ensemble size.
+(Ensemble size must be greater than the number of variables)
 Recommended ensemble sizes:
-CAM-ECT: 151
-UF-CAM-ECT: 350
+CAM-ECT: ---- depends on version (use uf-cam-ect first)
+UF-CAM-ECT: 350 (CESM1)
+UF-CAM-ECT: 1800 (CESM2)
+UF-CAM-ECT: 2200 (CESM3)
 POP-ECT 40
 
 (4) Examples:
 
 CAM-ECT:
 
-python ensemble.py --case /glade/scratch/cesm_user/cesm_tag/ensemble/ensemble.cesm_tag.000 --mach cheyenne   --ensemble 151 --ect cam --project P99999999
+python ensemble.py --case /glade/derecho/scratch/cesm_user/cesm_tag/ensemble/ensemble.cesm_tag.0000 --mach derecho   --ensemble 151 --ect cam --project P99999999
 
 
 UF-CAM-ECT:
 
-python ensemble.py --case /glade/scratch/cesm_user/cesm_tag/uf_ensemble/ensemble.cesm_tag.uf.000 --mach cheyenne  --ensemble 350 --uf --ect cam --project P99999999
+python ensemble.py --case /glade/derecho/scratch/cesm_user/cesm_tag/uf_ensemble/ensemble.cesm_tag.uf.0000 --mach derecho  --ensemble 1800 --uf --ect cam --project P99999999
 
 POP-ECT:
 
-python ensemble.py --case /glade/scratch/cesm_user/cesm_tag/uf_ensemble/ensemble.cesm_tag.000 --mach cheyenne  --ensemble 40 --ect pop --project P99999999
+python ensemble.py --case /glade/derecho/scratch/cesm_user/cesm_tag/uf_ensemble/ensemble.cesm_tag.000 --mach derecho  --ensemble 40 --ect pop --project P99999999
 
 Notes:
        (a) ensemble.py accepts (most of) the argumenets of create_newcase
 
-       (b) case name must end in ".000" and include the full path
+       (b) case name must end in ".0000" and include the full path
 
        (c) ensemble size must be specified, and suggested defaults are listed
        	   above. Note that for CAM-ECT and UF-CAM-ECT, the ensemble size
@@ -102,15 +105,15 @@ attributes give this information.
 
 (2) For example, for CAM-ECT:
 
-python ensemble.py --case /glade/scratch/cesm_user/cesm_tag/camcase.cesm_tag.000 --ect cam --mach cheyenne --project P99999999
+python ensemble.py --case /glade/derecho/scratch/cesm_user/cesm_tag/camcase.cesm_tag.0000 --ect cam --mach derecho --project P99999999
 --compset   F2000climo --res f19_f19_mg17
-For example, for UF-CAM-ECT:
 
-python ensemble.py --case /glade/scratch/cesm_user/cesm_tag/uf.camcase.cesm_tag.000 --ect cam --uf --mach cheyenne --project P99999999 --compset   F2000climo --res f19_f19_mg17
+For example, for UF-CAM-ECT:
+python ensemble.py --case /glade/derecho/scratch/cesm_user/cesm_tag/uf.camcase.cesm_tag.0000 --ect cam --uf --mach derecho --project P99999999 --compset FHISTC_MTt4s --res ne30pg3_ne30pg3_mg17
 
 For example, for POP-ECT:
 
-python ensemble.py --case /glade/scratch/cesm_user/cesm_tag/popcase.cesm_tag.000 --ect pop --mach cheyenne  --project P99999999 --compset   G --res T62_g17
+python ensemble.py --case /glade/derecho/scratch/cesm_user/cesm_tag/popcase.cesm_tag.0000 --ect pop --mach derecho  --project P99999999 --compset   G --res T62_g17
 
 (3) Next verify the new simulation(s) with the pyCECT tool pyCECT.py (see
 README_pyCECT.rst with the pyCECT tools).
