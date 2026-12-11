@@ -28,7 +28,7 @@ def disp_usage(callType):
     print(" ")
     print("Required flags:")
     if callType == "single_run.py":
-        print("  --case <name>    Case name passed on to create_newcase (incl. full path AND same)")
+        print("  --case <name>    Case name passed on to create_newcase (incl. full path AND name)")
     else:
         print(
             '  --case <name>    Case name passed on to create_newcase (incl. full path AND must end in ".0000")'
