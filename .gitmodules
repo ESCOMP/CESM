@@ -58,7 +58,7 @@
         path = components/cam
         url = https://www.github.com/ESCOMP/CAM
         fxDONOTUSEurl = https://www.github.com/ESCOMP/CAM
-        fxtag = cam6_4_212
+        fxtag = cam6_4_215
         fxrequired = ToplevelRequired
 
 [submodule "clm"]
@@ -157,7 +157,7 @@
         url = https://github.com/NCAR/PyCECT
         fxDONOTUSEurl = https://github.com/NCAR/PyCECT
         fxrequired = ToplevelRequired
-        fxtag = 3.3.1
+        fxtag = 3.4.0
 
 [submodule "tools/CUPiD"]
         path = tools/CUPiD
