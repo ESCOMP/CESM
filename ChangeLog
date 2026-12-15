@@ -25,6 +25,68 @@ libraries/tuv-x                        https://github.com/NCAR/tuv-x/tree/v0.14.
 tools/statistical_ensemble_test/pyCECT https://github.com/NCAR/PyCECT/tree/3.2.1                            --
 tools/CUPiD                            https://github.com/NCAR/CUPiD/tree/v0.7.1                            --
 
+ccs_config
+    Erik Kluzek 2026-12-13 - ccs_config_cesm1.0.103 - ccs_config (cesm3_0_alpha12a)
+    https://github.com/ESMCI/ccs_config_cesm/tags/ccs_config_cesm1.0.103
+
+    ccs_config_cesm1.0.103: izum_intel: compile with -heap-arrays
+    ccs_config_cesm1.0.102: fix ne30_ne30_mt233 grid alias.  Answer changing
+
+
+cdeps
+    Erik Kluzek 2026-12-13 - cdeps1.0.115 - components/cdeps (cesm3_0_alpha12a)
+    https://github.com/ESCOMP/CDEPS/tags/cdeps1.0.115
+
+    cdeps1.0.115 docn, dice: set nx/ny before the single-column early return
+    cdeps1.0.114: Change data streams to use xmlvariables from hardcoded years
+    (no behavior changes, more flexibility
+
+
+cime
+    Chris Fischer 2026-12-14 - cime6.10.7 - cime (cesm3_0_alpha12a)
+    https://github.com/ESMCI/cime/tags/cime6.10.7
+
+    cime6.10.7: Fix post setup test mods
+    cime6.10.6: Fix so that the "rel:" option can be used for input_pathname in namelist definition files
+    cime6.10.5: Document new macos porting procedure for CESM
+    cime6.10.4: Add hooks for extending bless behavior
+    cime6.10.3: Add support for BATCH_GMAKE_J
+    cime6.10.2: narrow repository ignore rules
+    cime6.10.1: ESMF_AWARE_THREADING is needed for unit tests run by CTSM-FATES.
+
+
+cmeps
+    Erik Kluzek 2026-12-13 - cmeps1.1.82 - src/drivers/nuopc/ (cesm3_0_alpha12a)
+    https://github.com/ESCOMP/CMEPS/tags/cmeps1.0.82
+
+    cmeps1.1.82: Fix / delete comments in lnd-glc mapping
+    cmeps1.1.81: Add an alternative pattern for ice in XGLC
+    cmeps1.1.80: Single column without a domain file (mesh mode),
+     and exact single-column attributes
+
+    Change answers for some single-column cases
+
+
+mom
+    Alper Altuntas 2026-12-11 - mi_261211 - components/mom (cesm3_0_alpha12a)
+    https://github.com/ESCOMP/MOM_interface/tags/mi_261211
+
+    - Update MOM6 to dev/ncar_261208, which brings in:
+      - latest mom-ocean/MOM6 main (Dec 2), with many _BUG default changes (#482)
+      - several bug fixes, including the MEKE advection time step and the Leith vorticity Laplacian (#468)
+      - MARBL non-Boussinesq support, exact non-solar buoyancy flux in KPP, MEKE init from restart, and CONV_VANISHED_THICKNESS (#457, #465, #470, #474)
+    - Adjust MOM_input to restore answers after the main merge. (#363)
+    - Give each instance its own auto mask table file. (#362)
+    - Move rsdo from surface and native output to z* output. (#360)
+    - Testing updates. (#362)
+
+
+share
+    Erik Kluzek 2026-12-13 - share1.1.25 - share (cesm3_0_alpha12a)
+    https://github.com/ESCOMP/CESM_share/tags/share1.1.25
+
+    Cleanup glc_elevclass_mod and add unit tests
+
 ==============================================================
 Tag name: cesm3_0_beta11
 Originator(s): CSEG
