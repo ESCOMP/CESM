@@ -1,7 +1,7 @@
 ============================================================
 Tag name: cesm3_0_alpha12b
 Originator(s): CSEG
-Date: 54th Dec 2026
+Date: 15th Dec 2026
 One-line Summary: CAM updates
 
 ccs_config                             https://github.com/ESMCI/ccs_config_cesm/tree/ccs_config_cesm1.0.103 --
