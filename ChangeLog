@@ -1,7 +1,7 @@
 ============================================================
 Tag name: cesm3_0_alpha12b
 Originator(s): CSEG
-Date: 14th Dec 2026
+Date: 15th Dec 2026
 One-line Summary: CAM updates
 
 ccs_config                             https://github.com/ESMCI/ccs_config_cesm/tree/ccs_config_cesm1.0.103 --
@@ -24,6 +24,82 @@ libraries/mpi-serial                   https://github.com/ESMCI/mpi-serial/tree/
 libraries/tuv-x                        https://github.com/NCAR/tuv-x/tree/v0.14.3                           --
 tools/statistical_ensemble_test/pyCECT https://github.com/NCAR/PyCECT/tree/3.2.1                            --
 tools/CUPiD                            https://github.com/NCAR/CUPiD/tree/v0.7.1                            --
+
+cam
+    Cheryl Craig 2026-12-14 - cam6_4_229 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_229
+
+    Dec 2026 bug fixes
+
+    Convert RRTMGP diagnostic band indices to the optics-dataset band order
+    SE Frontogenesis bug fix
+    Default diff_spong_fac to 0.1 for MT model tops; add Z010 diagnostic
+
+    atmos_phys external brings in:
+    PUMAS - Fix graupel sublimation ventilation exponent, embryo number units and size-bound number reset
+    ZM - zm_conv fixes
+    Aerosols: Fix convective aerosol wet-removed bookkeeping (aero_convproc)
+
+
+    Francis Vitt 2026-12-10 - cam6_4_228 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_228
+
+    Namlist defaults for CAM7-Chem and WACCM7(X) compsets
+
+
+    Cheryl Craig 2026-12-04 - cam6_4_227 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_227
+
+    CAM misc tag
+
+
+    Cheryl Craig 2026-12-04 - cam6_4_226 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_226
+
+    For Francis Vitt
+
+    Use prognostic O2 in the rad_climate namelist setting fi the chemistry prognoses O2
+
+    Answer changing for MTt1s and MTt4s compsets
+
+
+    Haipeng Lin 2026-11-20 - cam6_4_225 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_225
+
+    Gravity wave moving mountain bug fixes and roo diagnostic
+
+    Most production compsets (which have gravity wave ridge or moving mountain source) active have answer changes
+
+
+    Haipeng Lin 2026-11-20 - cam6_4_224 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_224
+
+    Fix MAM PM diagnostics to use mass median aerodynamic diameter; error message for reaction rates
+
+    Diagnostic (PM25, PM1) changes only, no changes to model state
+
+
+    Cheryl Craig 2026-11-18 - cam6_4_223 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_223
+
+    Update externals to match cesm3_0_alpha11f and fix prealpha/prebeta test failures
+
+    Answer changing for CAM, but not for CESM checkouts
+
+
+    Cheryl Craig 2026-11-17 - cam6_4_222 - components/cam (cesm3_0_alpha12b)
+    https://github.com/ESCOMP/CAM/tags/cam6_4_222
+
+    More misc changes
+
+    Answer changing only when nlt_use_extco2 is set to true
+
+
+cime
+    Chris Fischer 2026-12-15 - cime6.10.8 - cime (cesm3_0_alpha12b)
+    https://github.com/ESMCI/cime/tags/cime6.10.8
+
+    Clean up fortran unit testing
 
 
 ============================================================
