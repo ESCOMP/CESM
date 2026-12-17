@@ -157,7 +157,7 @@
         url = https://github.com/NCAR/PyCECT
         fxDONOTUSEurl = https://github.com/NCAR/PyCECT
         fxrequired = ToplevelRequired
-        fxtag = 3.3.1
+        fxtag = 3.4.0
 
 [submodule "tools/CUPiD"]
         path = tools/CUPiD
