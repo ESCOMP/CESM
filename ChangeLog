@@ -1,4 +1,204 @@
 ============================================================
+Tag name: cesm3_0_alpha12c
+Originator(s): CSEG
+Date: 23th Dec 2026
+One-line Summary: CTSM updates
+
+ccs_config                             https://github.com/ESMCI/ccs_config_cesm/tree/ccs_config_cesm1.0.103 --
+cime                                   https://github.com/ESMCI/cime/tree/cime6.11.0                        **
+components/fms                         https://github.com/ESCOMP/FMS_interface/tree/fi_260310               --
+share                                  https://github.com/ESCOMP/EDS_Share/tree/share1.1.25                 --
+components/cam                         https://github.com/ESCOMP/CAM/cam6_4_230                             --
+components/clm                         https://github.com/ESCOMP/ctsm/tree/ctsm5.4.075                      **
+components/cice                        https://github.com/ESCOMP/CESM_CICE/tree/cesm3_cice6_6_3_22          --
+components/mom                         https://github.com/ESCOMP/MOM_interface/mi_261211                    --
+components/cism                        https://github.com/ESCOMP/cism-wrapper/tree/cismwrap_3_00_003        --
+components/cdeps                       https://github.com/ESCOMP/CDEPS/tree/cdeps1.0.115                    --
+components/cmeps                       https://github.com/ESCOMP/CMEPS/tree/cmeps1.1.82                     --
+components/rtm                         https://github.com/ESCOMP/rtm/tree/rtm1_0_91                         **
+components/ww3                         https://github.com/ESCOMP/WW3-CESM/tree/main_0.1.2                   --
+components/mizuroute                   https://github.com/ESCOMP/mizuRoute/tree/cesm-coupling.v3.2.0        **
+components/mosart                      https://github.com/ESCOMP/mosart/tree/mosart1_1_14                   **
+libraries/parallelio                   https://github.com/NCAR/ParallilIO/tree/pio2_6_8                     --
+libraries/mpi-serial                   https://github.com/ESMCI/mpi-serial/tree/MPIserial_2.5.0             --
+libraries/tuv-x                        https://github.com/NCAR/tuv-x/tree/v0.14.3                           --
+tools/statistical_ensemble_test/pyCECT https://github.com/NCAR/PyCECT/tree/3.2.1                            --
+tools/CUPiD                            https://github.com/NCAR/CUPiD/tree/v0.7.1                            --
+
+cime
+    Chris Fischer 2026-12-23 - cime6.11.0 - cime (cesm3_0_alpha12c)
+    https://github.com/ESMCI/cime/tags/cime6.11.0
+
+    cime6.11.0 : feat(compare_namelists): add TOML support for compare_namelists and mizuRoute baseline comparison
+    cime6.10.11: Remove Homme references from CIME
+    cime6.10.10: bless_test_results: Significantly reduce output unless verbose
+    cime6.10.9 : Skip input data check in fake system tests
+
+
+clm
+    Erik Kluzek 2026-12-22 - ctsm5.4.075 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.075
+
+    Second tranche of answer changes for CTSM from
+    Claude bug-fixes.
+
+    These change answers for BGC-Crop cases:
+    - to a minor extent globally
+    - but some changes have strong regional effects
+
+    List of changes:
+    - lake: rarely seen conservation error
+    - fire bugs: peat, deforestation
+    - methane: porosity, double-counted resistance
+    - crop: till, grain-fill
+    - nat-pft: pft weight for hillslope
+    - NO3 runoff
+    - VOC: hash collision, leaf-age, shaded-leaf, exclude non-veg
+
+
+    Samuel Levis 2026-12-18 - ctsm5.4.074 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.074
+
+    Merge b4b-dev to master.
+    FIELDLISTS change, as a couple of new fields were added to history.
+
+
+    Erik Kluzek 2026-12-13 - ctsm5.4.073 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.073
+
+    Fix a small problem in calculating ice impediance for baseflow.
+    Mainly don't do it within bedrock.
+
+    Changes answers, mostly in high latitudes with thin soils.
+
+
+    Samuel Levis 2026-12-10 - ctsm5.4.072 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.072
+
+    First tranche of Claude bug-fixes:
+
+    Larger than roundoff (1) in diagnostic output as detailed in 
+    CTSM PRs #4343, #4384, #4387 and (2)
+    in transient PLUMBER2, NEON, and NEON-FATES cases
+    through a small change in orbital parameters (insolation) as detailed in CTSM PR #4341.
+
+
+    Erik Kluzek 2026-12-07 - ctsm5.4.071 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.071
+
+    Merge b4b-dev to master
+
+    Mostly updates to documentation, and issue/PR templates for LLM use for code.
+
+
+    Erik Kluzek 2026-11-24 - ctsm5.4.070 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.070
+
+    Update of FATES
+    And move FATES submodule to a fixed "maint" branch
+    This fixed branch will be used for FATES up to the ctsm6.0.0 release
+
+    Chances answers for FATES tests, but not anything else
+
+
+    Sam Rabin 2026-11-13 - ctsm5.4.069 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.069
+
+    Misc. bit-for-bit identical changes
+
+
+    Samuel Levis 2026-11-03 - ctsm5.4.068 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.068
+
+    Changes answers relative to baseline for cases with grids that changed from a gx (POP) to a tx (MOM) grid.
+
+    Includes updates from  
+    - ccs_config_cesm1.0.92 to 97
+    - rtm1_0_89 to 90
+    - mosart1.1.13 to 14
+
+    All the pull requests that contributed to this tag:
+    https://github.com/ESCOMP/ctsm/pull/4234
+    https://github.com/ESMCI/ccs_config_cesm/pull/307
+    https://github.com/ESMCI/ccs_config_cesm/pull/313
+    https://github.com/ESCOMP/RTM/pull/69
+    https://github.com/ESCOMP/MOSART/pull/131
+
+
+    Samuel Levis 2026-10-30 - ctsm5.4.067 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.067
+
+    Includes (among others):
+    - CTSM PR :#4257 Add a script to create Aerosol monthly climatology
+    - CTSM PR #4207 fix(python): resolve submodule paths and support CESM checkouts
+
+
+    Erik Kluzek 2026-10-24 - ctsm5.4.066 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.066
+
+    FATES update. Only changes answers for the PRT tests.
+
+
+    Sam Rabin 2026-10-20 - ctsm5.4.065 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.065
+
+    Fixes to a GitHub Workflow
+
+
+    Sam Rabin 2026-10-16 - ctsm5.4.064 - components/clm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/ctsm/tags/ctsm5.4.064
+
+    Various minor bit-for-bit changes
+
+
+mizuRoute
+    Erik Kluzek 2026-12-13 - v3.2.0 - components/mizuroute (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/mizuRoute/tags/v3.2.0
+
+    Science updates
+
+    advection-diffusion equation solver
+    small clean up in diffusive/kinematic wave solver
+    Pass-through for glacier runoff
+
+    infrastructure/bugfixes update
+
+    change how restart file is specified 
+    change in how inputFileInfo is populated
+    Adding unit-testing
+    Cleanups and mapping correction fixed
+    Fixed the unit of flood flux export
+    unit conversion for direct transfer to outlet
+
+
+mosart
+    Erik Kluzek 2026-12-13 - mosart1.1.14 - components/mosart (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/mosart/tags/mosart1.1.14
+
+    Replace g37 grid with t201 in mosart test-suite
+
+    Depends on: ccs_config_cesm1.0.97
+
+
+rtm
+    Samuel Levis 2026-12-18 - rtm1_0_91 - components/rtm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/rtm/tags/rtm1_0_91
+
+    RTM PR #70 Import glc runoff (Fgrg_rofl, Fgrg_rofi) so it is not dropped when ROF = RTM
+
+    Only FIELDLISTS differ.
+
+    Tested with ctsm5.4.073 and generated corresponding baselines. Though maybe does not depend on that specific CTSM tag, so possibly ok to remove this from DEPENDENCIES.
+
+
+    Erik Kluzek 2026-12-13 - rtm1_0_90 - components/rtm (cesm3_0_alpha12c)
+    https://github.com/ESCOMP/rtm/tags/rtm1_0_90
+
+    Move g17/g37 grids to t233/t201
+
+    Depends on: ccs_config_cesm1.0.97
+
+============================================================
 Tag name: cesm3_0_alpha12b
 Originator(s): CSEG
 Date: 16th Dec 2026
